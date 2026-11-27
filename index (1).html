@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebNova | Sites profissionais que vendem por você</title>
+  <meta name="description" content="Criamos sites modernos, rápidos e feitos para converter. Veja um projeto real e peça seu orçamento." />
+  <meta name="theme-color" content="#07070d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a href="#inicio" class="logo">Web<span>Nova</span></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#demo">Projeto real</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato" class="btn btn-sm">Orçamento</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <!-- Coloque seu vídeo em hero.mp4 (veja README). Se não existir, o fundo 3D continua funcionando. -->
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+      <source src="hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <canvas id="three-bg"></canvas>
+
+    <div class="hero-content">
+      <span class="pill">● Sites sob medida para o seu negócio</span>
+      <h1>Seu site não precisa ser <em>bonito</em>.<br />Precisa <em>vender</em>.</h1>
+      <p>Criamos sites rápidos, modernos e pensados para transformar visitantes em clientes. Do design ao ar, sem dor de cabeça.</p>
+      <div class="hero-cta">
+        <a href="#contato" class="btn">Quero meu site</a>
+        <a href="#demo" class="btn btn-ghost">Ver projeto real ↓</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong data-count="20">0</strong><span>dias, em média, até o ar*</span></li>
+        <li><strong data-count="100">0</strong><span>% responsivo</span></li>
+        <li><strong data-count="1">0</strong><span>contato direto, sem robô</span></li>
+      </ul>
+    </div>
+    <a href="#servicos" class="scroll-hint" aria-label="Rolar">⌄</a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Landing pages</span><span>Sites institucionais</span><span>Lojas virtuais</span><span>Agências de viagem</span><span>Portfólios</span><span>Sistemas sob medida</span>
+      <span>Landing pages</span><span>Sites institucionais</span><span>Lojas virtuais</span><span>Agências de viagem</span><span>Portfólios</span><span>Sistemas sob medida</span>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos">
+    <div class="wrap">
+      <p class="eyebrow">O que fazemos</p>
+      <h2>Tudo que seu site precisa para <em>crescer</em></h2>
+      <div class="grid cards">
+        <article class="card tilt reveal">
+          <div class="icon">⚡</div>
+          <h3>Velocidade real</h3>
+          <p>Código limpo e leve. Site rápido segura o cliente e ajuda no Google.</p>
+        </article>
+        <article class="card tilt reveal">
+          <div class="icon">📱</div>
+          <h3>Feito para celular</h3>
+          <p>A maioria dos seus clientes chega pelo celular. Seu site é pensado primeiro para ele.</p>
+        </article>
+        <article class="card tilt reveal">
+          <div class="icon">🎯</div>
+          <h3>Foco em conversão</h3>
+          <p>Botões de WhatsApp, formulários e chamadas no lugar certo para gerar contato.</p>
+        </article>
+        <article class="card tilt reveal">
+          <div class="icon">🎨</div>
+          <h3>Design exclusivo</h3>
+          <p>Nada de template genérico. Visual com a cara da sua marca e animações modernas.</p>
+        </article>
+        <article class="card tilt reveal">
+          <div class="icon">🔎</div>
+          <h3>SEO básico incluso</h3>
+          <p>Estrutura preparada para ser encontrado no Google desde o primeiro dia.</p>
+        </article>
+        <article class="card tilt reveal">
+          <div class="icon">🛠️</div>
+          <h3>Suporte e ajustes</h3>
+          <p>Você fala direto comigo. Dúvidas e pequenas mudanças resolvidas sem burocracia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="section section-alt" id="demo">
+    <div class="wrap">
+      <p class="eyebrow">Projeto real</p>
+      <h2>Veja o que entregamos: <em>TourMix</em></h2>
+      <p class="lead">Site completo para agência de viagens, com vídeo de fundo, catálogo de pacotes, busca, depoimentos e integração com WhatsApp.</p>
+
+      <div class="demo reveal">
+        <div class="browser">
+          <div class="browser-bar">
+            <i></i><i></i><i></i>
+            <span>tourmix.com.br</span>
+            <a href="https://www.tourmix.com.br/" target="_blank" rel="noopener">Abrir ↗</a>
+          </div>
+          <div class="browser-body">
+            <iframe src="https://www.tourmix.com.br/" title="Demonstração TourMix" loading="lazy"></iframe>
+            <a class="browser-fallback" href="https://www.tourmix.com.br/" target="_blank" rel="noopener">Clique para abrir o site TourMix ↗</a>
+          </div>
+        </div>
+        <ul class="demo-points">
+          <li><b>Vídeo de fundo</b> no topo para causar impacto</li>
+          <li><b>Busca inteligente</b> por destino, mês e viajantes</li>
+          <li><b>Pacotes com preço</b> e botão direto para detalhes</li>
+          <li><b>Depoimentos reais</b> para gerar confiança</li>
+          <li><b>WhatsApp</b> em todo o site para converter</li>
+          <a href="https://www.tourmix.com.br/" target="_blank" rel="noopener" class="btn">Visitar o site ↗</a>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="section" id="processo">
+    <div class="wrap">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Do primeiro papo ao site <em>no ar</em></h2>
+      <div class="steps">
+        <div class="step reveal"><span>01</span><h3>Conversa</h3><p>Entendo seu negócio, seu público e o que você quer vender.</p></div>
+        <div class="step reveal"><span>02</span><h3>Design</h3><p>Você aprova o visual antes de qualquer programação pesada.</p></div>
+        <div class="step reveal"><span>03</span><h3>Desenvolvimento</h3><p>Construo o site, otimizo e testo em celular, tablet e computador.</p></div>
+        <div class="step reveal"><span>04</span><h3>No ar</h3><p>Publico com domínio e te ensino o básico para manter.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="section section-alt" id="planos">
+    <div class="wrap">
+      <p class="eyebrow">Planos</p>
+      <h2>Escolha o tamanho do <em>seu projeto</em></h2>
+      <p class="lead small">Valores de exemplo: ajuste no arquivo index.html.</p>
+      <div class="grid plans">
+        <article class="plan tilt reveal">
+          <h3>Landing Page</h3>
+          <p class="price"><small>a partir de</small> R$ 990</p>
+          <ul><li>1 página de alta conversão</li><li>Botão de WhatsApp</li><li>Design responsivo</li><li>Publicação inclusa</li></ul>
+          <a href="#contato" class="btn btn-ghost">Quero esse</a>
+        </article>
+        <article class="plan featured tilt reveal">
+          <span class="badge">Mais pedido</span>
+          <h3>Site Profissional</h3>
+          <p class="price"><small>a partir de</small> R$ 2.490</p>
+          <ul><li>Até 6 páginas</li><li>Animações e vídeo de fundo</li><li>Formulário de contato</li><li>SEO básico</li><li>30 dias de suporte</li></ul>
+          <a href="#contato" class="btn">Quero esse</a>
+        </article>
+        <article class="plan tilt reveal">
+          <h3>Sob Medida</h3>
+          <p class="price"><small>sob consulta</small> R$ ???</p>
+          <ul><li>Catálogo / loja virtual</li><li>Áreas e painéis</li><li>Integrações</li><li>3D e experiências únicas</li></ul>
+          <a href="#contato" class="btn btn-ghost">Falar comigo</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section" id="contato">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2>Vamos tirar seu projeto do <em>papel</em>?</h2>
+        <p class="lead">Conte o que você precisa. Respondo rápido e já te passo um orçamento sem compromisso.</p>
+        <p class="contact-line">WhatsApp: <a id="wa-link" href="#" target="_blank" rel="noopener">abrir conversa</a></p>
+      </div>
+      <form id="contact-form" class="form">
+        <label>Seu nome<input type="text" name="nome" required placeholder="Maria Silva" /></label>
+        <label>Tipo de site
+          <select name="tipo">
+            <option>Landing page</option>
+            <option>Site institucional</option>
+            <option>Loja / catálogo</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <label>Conte sobre o projeto<textarea name="msg" rows="4" placeholder="Qual é o seu negócio e o que você quer no site?"></textarea></label>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="logo">Web<span>Nova</span></div>
+    <p>© <span id="year"></span> WebNova. Todos os direitos reservados.</p>
+  </footer>
+
+  <a id="wa-float" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
