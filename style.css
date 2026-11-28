@@ -98,7 +98,7 @@ h2{font-size:clamp(1.9rem,4.5vw,3.2rem);letter-spacing:-.02em;margin-bottom:18px
 .step p{color:var(--muted);font-size:.95rem}
 
 /* PLANS */
-.plans{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:stretch}
+.plans{grid-template-columns:minmax(0,420px);align-items:stretch}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:36px 30px;display:flex;flex-direction:column;gap:16px}
 .plan.featured{border-color:var(--a);box-shadow:0 0 70px rgba(124,92,255,.25)}
 .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);padding:5px 16px;border-radius:999px;font-size:.78rem;font-weight:600}
