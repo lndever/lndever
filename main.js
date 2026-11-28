@@ -1,5 +1,3 @@
-import * as THREE from "three";
-
 /* ============ CONFIGURAÇÃO (edite aqui) ============ */
 const WHATSAPP = "5511946366347"; // DDI + DDD + número, só dígitos: (11) 94636-6347
 const WA_MSG = "Olá! Vim pelo seu site e quero um orçamento.";
@@ -56,87 +54,82 @@ document.querySelectorAll(".tilt").forEach((el) => {
   el.addEventListener("mouseleave", () => (el.style.transform = ""));
 });
 
-/* ============ CENA 3D DO HERO ============ */
-const canvas = document.getElementById("three-bg");
+/* ============ FUNDO ANIMADO: REDE DE PARTÍCULAS ============ */
+const canvas = document.getElementById("bg-rede");
 const hero = document.getElementById("inicio");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-try {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
-  camera.position.z = 7;
+if (canvas && canvas.getContext) {
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, pts = [];
+  const mouse = { x: -999, y: -999 };
 
-  // Objeto principal: cristal em wireframe + núcleo
-  const group = new THREE.Group();
-  const geo = new THREE.IcosahedronGeometry(2, 1);
-  const wire = new THREE.LineSegments(
-    new THREE.WireframeGeometry(geo),
-    new THREE.LineBasicMaterial({ color: 0x7c5cff, transparent: true, opacity: 0.85 })
-  );
-  const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.2, 0),
-    new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.6 })
-  );
-  group.add(wire, core);
-  group.position.x = innerWidth > 860 ? 2.6 : 0;
-  scene.add(group);
-
-  // Anéis
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xff4d8d, wireframe: true, transparent: true, opacity: 0.35 });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.02, 8, 120), ringMat);
-  ring.rotation.x = Math.PI / 2.4;
-  group.add(ring);
-
-  // Partículas
-  const N = 900;
-  const pos = new Float32Array(N * 3);
-  for (let i = 0; i < N * 3; i++) pos[i] = (Math.random() - 0.5) * 22;
-  const pg = new THREE.BufferGeometry();
-  pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const points = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.035, color: 0xffffff, transparent: true, opacity: 0.7 }));
-  scene.add(points);
-
-  const resize = () => {
-    const { clientWidth: w, clientHeight: h } = hero;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    group.position.x = w > 860 ? 2.6 : 0;
-    group.scale.setScalar(w > 860 ? 1 : 0.75);
+  const setup = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth;
+    H = hero.clientHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(110, (W * H) / 9000));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+    }));
   };
-  resize();
-  addEventListener("resize", resize);
 
-  let mx = 0, my = 0;
-  addEventListener("pointermove", (e) => {
-    mx = (e.clientX / innerWidth - 0.5) * 2;
-    my = (e.clientY / innerHeight - 0.5) * 2;
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dx = mouse.x - p.x, dy = mouse.y - p.y;
+      if (Math.sqrt(dx * dx + dy * dy) < 160) {
+        p.x += dx * 0.006;
+        p.y += dy * 0.006;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(180,170,255,.9)";
+      ctx.fill();
+      for (let k = i + 1; k < pts.length; k++) {
+        const q = pts[k];
+        const ex = p.x - q.x, ey = p.y - q.y;
+        const dd = ex * ex + ey * ey;
+        if (dd < 18000) {
+          ctx.strokeStyle = `rgba(124,92,255,${0.5 * (1 - dd / 18000)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+    }
+  };
+
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
   });
+  hero.addEventListener("pointerleave", () => (mouse.x = mouse.y = -999));
 
   let visible = true;
   new IntersectionObserver(([en]) => (visible = en.isIntersecting)).observe(hero);
 
-  const clock = new THREE.Clock();
   const loop = () => {
     requestAnimationFrame(loop);
-    if (!visible) return;
-    const t = clock.getElapsedTime();
-    if (!reduce) {
-      group.rotation.y = t * 0.25 + mx * 0.4;
-      group.rotation.x = t * 0.15 + my * 0.3;
-      core.rotation.y = -t * 0.5;
-      ring.rotation.z = t * 0.2;
-      group.position.y = Math.sin(t) * 0.2;
-      points.rotation.y = t * 0.02;
-    }
-    camera.position.x += (mx * 0.4 - camera.position.x) * 0.03;
-    camera.position.y += (-my * 0.3 - camera.position.y) * 0.03;
-    camera.lookAt(0, 0, 0);
-    renderer.render(scene, camera);
+    if (visible && !reduce) draw();
   };
-  loop();
-} catch (err) {
-  console.warn("WebGL indisponível, hero segue sem 3D.", err);
+
+  setup();
+  draw();
+  addEventListener("resize", setup);
+  if (!reduce) loop();
 }
