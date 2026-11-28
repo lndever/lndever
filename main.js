@@ -1,12 +1,11 @@
 import * as THREE from "three";
 
 /* ============ CONFIGURAÇÃO (edite aqui) ============ */
-const WHATSAPP = "5500000000000"; // DDI + DDD + número, só dígitos. Ex.: 5511999999999
+const WHATSAPP = "5511946366347"; // DDI + DDD + número, só dígitos: (11) 94636-6347
 const WA_MSG = "Olá! Vim pelo seu site e quero um orçamento.";
 /* ==================================================== */
 
 const waUrl = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-document.getElementById("wa-link").href = waUrl(WA_MSG);
 document.getElementById("wa-float").href = waUrl(WA_MSG);
 document.getElementById("year").textContent = new Date().getFullYear();
 
