@@ -16,7 +16,8 @@ em{font-style:normal;background:var(--grad);-webkit-background-clip:text;backgro
 /* NAV */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 4%;transition:.3s}
 .nav.scrolled{background:rgba(7,7,13,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{font-size:1.5rem;font-weight:700}
+.logo{font-size:1.5rem;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:40px;height:40px;display:block}
 .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav nav{display:flex;align-items:center;gap:26px;font-size:.95rem;color:var(--muted)}
 .nav nav a:hover{color:#fff}
