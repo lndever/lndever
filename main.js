@@ -11,7 +11,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("contact-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  const msg = `Olá! Meu nome é ${f.get("nome")}.\nTipo de site: ${f.get("tipo")}\n${f.get("msg") || ""}`;
+  const msg = `Olá! Meu nome é ${f.get("nome")}.\n${f.get("msg") || ""}`;
   window.open(waUrl(msg), "_blank", "noopener");
 });
 
